@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>リズムゲーム</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen active">
+      <h1>RHYTHM</h1>
+      <p class="subtitle">ブラウザリズムゲーム</p>
+      <div class="controls-info">
+        <div class="key-row">
+          <span class="key">D</span>
+          <span class="key">F</span>
+          <span class="key">J</span>
+          <span class="key">K</span>
+        </div>
+        <p>4つのキーでノーツを叩こう！</p>
+      </div>
+      <div class="difficulty-select">
+        <span>難易度：</span>
+        <button class="diff-btn active" data-diff="easy">EASY</button>
+        <button class="diff-btn" data-diff="normal">NORMAL</button>
+        <button class="diff-btn" data-diff="hard">HARD</button>
+      </div>
+      <button id="start-btn" class="btn-primary">PLAY</button>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+      <div id="hud">
+        <div id="score-display">
+          <span class="label">SCORE</span>
+          <span id="score">0</span>
+        </div>
+        <div id="combo-display">
+          <span id="combo">0</span>
+          <span class="label">COMBO</span>
+        </div>
+        <div id="progress-display">
+          <div id="progress-bar"><div id="progress-fill"></div></div>
+        </div>
+      </div>
+
+      <div id="field">
+        <canvas id="game-canvas"></canvas>
+        <div id="lanes">
+          <div class="lane" data-lane="0">
+            <div class="hit-effect" id="effect-0"></div>
+            <div class="key-label">D</div>
+          </div>
+          <div class="lane" data-lane="1">
+            <div class="hit-effect" id="effect-1"></div>
+            <div class="key-label">F</div>
+          </div>
+          <div class="lane" data-lane="2">
+            <div class="hit-effect" id="effect-2"></div>
+            <div class="key-label">J</div>
+          </div>
+          <div class="lane" data-lane="3">
+            <div class="hit-effect" id="effect-3"></div>
+            <div class="key-label">K</div>
+          </div>
+        </div>
+        <div id="judgment-text"></div>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="screen">
+      <h2>RESULT</h2>
+      <div id="rank-display"></div>
+      <div class="result-stats">
+        <div class="stat"><span class="stat-label">SCORE</span><span id="result-score">0</span></div>
+        <div class="stat"><span class="stat-label">MAX COMBO</span><span id="result-combo">0</span></div>
+        <div class="stat"><span class="stat-label">PERFECT</span><span id="result-perfect" class="perfect">0</span></div>
+        <div class="stat"><span class="stat-label">GOOD</span><span id="result-good" class="good">0</span></div>
+        <div class="stat"><span class="stat-label">MISS</span><span id="result-miss" class="miss">0</span></div>
+      </div>
+      <button id="retry-btn" class="btn-primary">もう一度</button>
+      <button id="menu-btn" class="btn-secondary">メニューへ</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
